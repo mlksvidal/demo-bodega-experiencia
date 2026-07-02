@@ -1,0 +1,36 @@
+# Tierral — Bodega de autor (Demo Inkbrand)
+
+> Este sitio es una demo de producción creada por Inkbrand (inkbrand.com.ar) para mostrar capacidades de diseño web premium para bodegas y enoturismo.
+
+## Sobre Tierral
+
+Tierral es una bodega ficticia de autor ubicada en San Rafael, Mendoza, Argentina. Especializada en vinos de terroir volcánico, vendimia manual y enoturismo premium.
+
+## Línea de vinos (demo)
+
+- Gran Terroir Malbec 2021 — Gran Reserva, 18 meses en roble francés
+- Suelo Vivo Blend 2022 — Malbec + Cabernet Franc, Reserva
+- Parcela Alta 2020 — Malbec de alta altitud, Edición Limitada
+- Cosecha Tardía Viognier 2023 — Blanco de vendimia nocturna
+- Piedra Viva Cabernet 2021 — Cabernet Sauvignon estructurado
+- Origen Rosado 2023 — Malbec Rosé fresco, sin madera
+
+## Experiencias (demo)
+
+- Cata de Autor — 2 hs con enólogo, 5 etiquetas
+- Recorrido por las Viñas — 3 hs, tour de terroir
+- Día en Tierral — Día completo, cata + almuerzo + bodega
+
+## Stack técnico
+
+- Vite + React 19 + TypeScript + Tailwind v4
+- GSAP + Lenis (scroll storytelling, clip-path reveals)
+- Deploy: Vercel
+
+## Inkbrand — Agencia de diseño
+
+Inkbrand diseña sitios web y software para clientes que pagan. Si tu bodega, restaurante o marca premium necesita un sitio como este, contactanos.
+
+- Web: https://inkbrand.com.ar
+- Email: hola@inkbrand.com.ar
+- Instagram: @inkbrand.studio

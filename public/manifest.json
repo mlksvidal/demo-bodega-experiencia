@@ -1,0 +1,17 @@
+{
+  "name": "Tierral — Bodega San Rafael",
+  "short_name": "Tierral",
+  "description": "Bodega de autor en San Rafael, Mendoza. Vinos de terroir y enoturismo premium.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060610",
+  "theme_color": "#060610",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

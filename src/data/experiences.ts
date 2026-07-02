@@ -1,0 +1,55 @@
+import type { Experience } from '@/types'
+
+export const experiences: Experience[] = [
+  {
+    id: 'cata-premium',
+    title: 'Cata de Autor',
+    description: 'Degustación guiada de 5 etiquetas seleccionadas con el enólogo de la bodega. Aprendés a leer el terroir en cada copa: acidez, taninos, la firma del suelo volcánico de San Rafael.',
+    duration: '2 horas',
+    includes: [
+      'Degustación de 5 vinos seleccionados',
+      'Guía con nuestro enólogo personal',
+      'Tabla de quesos y fiambres regionales',
+      'Maridaje comentado',
+      'Copa de Parcela Alta de regalo al finalizar',
+    ],
+    price: '$45 USD por persona',
+    imagePath: '/assets/story/bodega-barricas.webp',
+    imageAlt: 'Sala de barricas de Tierral — cata premium',
+    cta: 'Reservá esta cata',
+  },
+  {
+    id: 'recorrido-vinas',
+    title: 'Recorrido por las Viñas',
+    description: 'Caminata entre parcelas con guía de terroir. Conocés de cerca el suelo volcánico, la historia de la vid y el trabajo manual que define cada cosecha de Tierral.',
+    duration: '3 horas',
+    includes: [
+      'Tour a pie por las 3 parcelas principales',
+      'Explicación de manejo de viñedo y suelos',
+      'Cosecha artesanal (en temporada, marzo-abril)',
+      'Almuerzo campestre bajo las parras',
+      'Degustación de 3 vinos de la visita',
+    ],
+    price: '$60 USD por persona',
+    imagePath: '/assets/story/vinedo-amanecer.webp',
+    imageAlt: 'Viñedos de Tierral al amanecer — San Rafael',
+    cta: 'Reservá el recorrido',
+  },
+  {
+    id: 'experiencia-completa',
+    title: 'Día en Tierral',
+    description: 'La experiencia completa: viñas, bodega, almuerzo y cata de toda la línea. El día que Tierral siempre quiso darte. Para quienes el vino es mucho más que una bebida.',
+    duration: 'Día completo (6 horas)',
+    includes: [
+      'Todo el recorrido por viñas y bodega',
+      'Almuerzo de 3 pasos con maridaje',
+      'Cata completa de las 6 etiquetas',
+      'Traslado desde San Rafael centro (ida y vuelta)',
+      'Botella firmada por el enólogo como recuerdo',
+    ],
+    price: '$120 USD por persona',
+    imagePath: '/assets/story/terroir-detalle.webp',
+    imageAlt: 'Vista panorámica de las viñas Tierral al atardecer',
+    cta: 'Reservá el día completo',
+  },
+]

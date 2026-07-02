@@ -1,0 +1,311 @@
+{
+  "project": "demo-bodega-experiencia",
+  "version": 2,
+  "schema_version": 2,
+  "created_at": "2026-06-28",
+  "updated_at": "2026-06-28",
+  "inherits_from": "inkbrand-shared/inkbrand-design-system.json",
+  "inheritance_note": "La paleta, tipografía, spacing, motion y layout base heredan el sistema Inkbrand (extraído de inkbrand.com.ar). El theming de vino se logra exclusivamente por imágenes, asset_specs y uso del accent — NO por una paleta divergente del sistema.",
+
+  "identity": {
+    "name": "Tierral",
+    "slogan": "El vino que nace del suelo que pisás",
+    "tone": "poético, terroir, íntimo, premium sin ostentación",
+    "personality": [
+      "arraigado",
+      "artesanal-de-autor",
+      "contemplativo",
+      "mendocino puro"
+    ],
+    "target": "Enoturistas premium, sommelliers, coleccionistas, turistas internacionales con interés en terroir. Secundario: dueños de bodegas de San Rafael evaluando el sitio como plantilla.",
+    "voice": {
+      "formality": 2,
+      "complexity": 2,
+      "character": 2,
+      "emotion": 5
+    }
+  },
+
+  "colors": {
+    "_note": "Paleta heredada del sistema Inkbrand con remapeo semántico para contexto bodega. Los hex son los mismos del sistema — el carácter de vino se expresa en imágenes y en el accent dorado.",
+    "primary": {
+      "hex": "#09090E",
+      "inkbrand_token": "--color-text (dark section base)",
+      "use": "color dominante — casi-negro profundo, fondos de sección narrativa, headers sobre fondos oscuros"
+    },
+    "secondary": {
+      "hex": "#3B4EFC",
+      "inkbrand_token": "--color-process",
+      "use": "azul eléctrico del sistema — botones CTA principales, links activos, detalles interactivos"
+    },
+    "accent": {
+      "hex": "#AAFF00",
+      "inkbrand_token": "--color-result",
+      "use": "lima neón del sistema — acento de impacto, tags de resultado, logo dot, detalles destacados"
+    },
+    "neutral": {
+      "hex": "#F7F7FC",
+      "inkbrand_token": "--color-bg",
+      "use": "background principal — casi-blanco con tinte frío del sistema Inkbrand"
+    },
+    "text_dark": {
+      "hex": "#09090E",
+      "inkbrand_token": "--color-text",
+      "use": "texto principal sobre fondo claro"
+    },
+    "text_light": {
+      "hex": "#E4E4F2",
+      "inkbrand_token": "--color-text (dark mode)",
+      "use": "texto sobre secciones oscuras"
+    },
+    "surface": {
+      "hex": "#EEEEF6",
+      "inkbrand_token": "--color-surface",
+      "use": "cards, surfaces elevadas, backgrounds de sección secundaria"
+    },
+    "dark_section": {
+      "hex": "#0D0D14",
+      "inkbrand_token": "--color-dark",
+      "use": "secciones oscuras narrativas — hero, sección terroir, cierre emocional"
+    },
+    "inkbrand_transform": {
+      "hex": "#7B2DFF",
+      "inkbrand_token": "--color-transform",
+      "use": "violeta del sistema — hover states, gradiente de acento en secciones especiales"
+    }
+  },
+
+  "typography": {
+    "_note": "Tipografía heredada 1:1 del sistema Inkbrand. Las familias son las mismas — el carácter editorial de bodega se logra por tamaño, tracking y uso contextual (no cambiando las familias).",
+    "heading": {
+      "family": "Space Grotesk",
+      "weights": ["500", "600", "700"],
+      "source": "google_fonts",
+      "url": "https://fonts.google.com/specimen/Space+Grotesk",
+      "css_import": "@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');",
+      "inkbrand_token": "--font",
+      "use": "headings, hero title (--t-hero), section titles (--t-2xl), nav, botones"
+    },
+    "body": {
+      "family": "Manrope",
+      "weights": ["300", "400", "500"],
+      "source": "google_fonts",
+      "url": "https://fonts.google.com/specimen/Manrope",
+      "css_import": "@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap');",
+      "inkbrand_token": "--font-sec",
+      "use": "body copy largo, descripciones de vino, notas de cata, labels de terroir"
+    },
+    "accent": {
+      "family": "ui-monospace / SF Mono / Cascadia Code / Fira Code",
+      "weights": ["400"],
+      "source": "system_stack",
+      "inkbrand_token": "--font-mono",
+      "use": "status lines, coordenadas de viñedo, año de cosecha en formato técnico, labels de datos",
+      "css_stack": "ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', monospace"
+    }
+  },
+
+  "typography_pair": {
+    "heading": "Space Grotesk",
+    "body": "Manrope",
+    "accent": "ui-monospace (system stack)",
+    "rationale": "Heredado del sistema Inkbrand. Space Grotesk aporta rigor técnico con carácter — más expresiva que Inter, más neutral que una serif. Para un demo de bodega que Inkbrand entrega a clientes, el sistema tipográfico del agente es la marca consistente. El registro de vino premium se construye sobre esta base con escala grande, tracking ajustado y peso 300 en body copy para sensación de elegancia."
+  },
+
+  "typography_scale": {
+    "_note": "Heredada 1:1 del sistema Inkbrand — sin modificaciones",
+    "--t-xs":   "clamp(0.65rem, 2vw,   0.78rem)",
+    "--t-sm":   "clamp(0.8rem,  2.5vw, 0.95rem)",
+    "--t-base": "clamp(0.95rem, 3vw,   1.1rem)",
+    "--t-lg":   "clamp(1.1rem,  3.5vw, 1.4rem)",
+    "--t-xl":   "clamp(1.4rem,  4vw,   2rem)",
+    "--t-2xl":  "clamp(1.7rem,  5vw,   3.2rem)",
+    "--t-hero": "clamp(2.8rem,  12vw,  8.5rem)"
+  },
+
+  "spacing": {
+    "_note": "Heredado 1:1 del sistema Inkbrand",
+    "--s-xs":   "clamp(6px,  1.5vw, 8px)",
+    "--s-sm":   "clamp(12px, 3vw,  16px)",
+    "--s-md":   "clamp(20px, 5vw,  32px)",
+    "--s-lg":   "clamp(36px, 8vw,  64px)",
+    "--s-xl":   "clamp(56px, 10vw, 120px)",
+    "--s-2xl":  "clamp(72px, 14vw, 200px)",
+    "--gutter": "clamp(16px, 5vw,  48px)",
+    "--wrap":   "1240px"
+  },
+
+  "motion": {
+    "_note": "Heredado del sistema Inkbrand. Motor: GSAP 3.12.5 + ScrollTrigger. Para Tierral se mantienen los mismos easings pero con duraciones ligeramente más lentas (bodega = tempo contemplativo).",
+    "library": "GSAP 3.12.5 + ScrollTrigger",
+    "easings": {
+      "--ease-smooth":  "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--ease-organic": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+    },
+    "durations_tierral": {
+      "hero_reveal": "900ms (más lento que Inkbrand — 720ms — por mood contemplativo)",
+      "scroll_entrance": "600-800ms (vs 420-600ms en Inkbrand)",
+      "hover": "200-300ms",
+      "image_parallax": "GSAP ScrollTrigger · scrub: 1 · velocidad lenta"
+    },
+    "patterns_tierral": [
+      "hero title reveal: clip-path inset(0 0 100% 0) → 0% · 900ms ease-smooth",
+      "scroll entrance: opacity + translateY(16px)→0 · 600-800ms cascade",
+      "image parallax: fondo de hero video/imagen con scrub sutil",
+      "word cycle hero: opcional — alternar 'Tierral' / 'San Rafael' / 'Suelo vivo' · 200ms fade"
+    ]
+  },
+
+  "radius": {
+    "_note": "Heredado del sistema Inkbrand — angular en contenido, pill solo en interactivos",
+    "--pill": "100px (botones CTA)",
+    "cards": "0px (estilo flat-angular, coherente con Inkbrand)",
+    "images": "0px (imágenes a sangre, sin recorte)",
+    "nav_items": "10px"
+  },
+
+  "mood_vector": {
+    "editorial": 8,
+    "minimal": 3,
+    "luxury": 8,
+    "brutalist": 0,
+    "immersive": 7,
+    "playful": 0,
+    "retro": 2,
+    "industrial": 0
+  },
+
+  "reference_ids": [
+    "muga-winery",
+    "bodega-clos-de-los-siete",
+    "chateau-margaux-digital"
+  ],
+
+  "reference_context": {
+    "muga-winery": "bodega riojana con identidad editorial terra muy lograda — uso de texturas papeleras + serif clásico + fotografía atmosférica de barricas. Referente de mood.",
+    "bodega-clos-de-los-siete": "emprendimiento Michel Rolland en Valle de Uco — scroll narrativo, paleta tierra/gris/vino. Norte visual para la sección 'El terroir'.",
+    "chateau-margaux-digital": "referente mundial de lujo vitivinícola digital — tomar solo el approach editorial + proporción tipográfica (no el presupuesto de producción)"
+  },
+
+  "anti_patterns_HIGH": [
+    "NO cambiar las familias tipográficas del sistema Inkbrand (Space Grotesk + Manrope) — el carácter de bodega se logra por scale y uso, no cambiando las familias",
+    "NO introducir colores de vino (borgoña, terracota, dorado) en la paleta base — el theming de vino es 100% responsabilidad de las imágenes y el copy",
+    "NO paleta teal (#0ex...), cyan, azul SaaS genérico ni gradientes purpura-sobre-blanco",
+    "NO grid simétrico de cards con shadow uniforme — layout asimétrico, numeración de sección, proporción variable por sección (sistema Inkbrand)",
+    "NO hero plano sin media — el hero requiere video de viñedos en loop (fallback: fotografía de viñedo a sangre con parallax GSAP)",
+    "NO CTAs estilo SaaS ('Get started', 'Try for free') — voz experiencial: 'Conocé el terroir', 'Reservá tu visita'",
+    "NO iconos de emoji ni iconografía flat-design — punto medios (·), flechas (→) y ornamentos tipográficos como en Inkbrand",
+    "NO border-radius > 4px en cards o contenido — el aesthetic del sistema es angular, igual que Inkbrand",
+    "NO animaciones fade-in uniformes — timing diferenciado por jerarquía (patrón Inkbrand: cascade con transition-delay)"
+  ],
+
+  "extraction_metadata": {
+    "source": "inkbrand_system",
+    "confidence": 95,
+    "figma_raster_detected": false,
+    "palette_hex_raw": ["#F7F7FC", "#09090E", "#3B4EFC", "#7B2DFF", "#AAFF00", "#0D0D14", "#EEEEF6", "#E4E4F2"],
+    "palette_source": "extraídos verbatim de inkbrand.com.ar — :root CSS inline",
+    "typography_inferred_confidence": 99,
+    "typography_source": "extraída verbatim de inkbrand.com.ar — <link> Google Fonts + --font vars",
+    "awesome_design_md_consulted": [],
+    "inkbrand_system_extracted": "2026-06-28",
+    "inkbrand_system_method": "HTML/CSS source analysis via curl — inline <style> 5915 líneas"
+  },
+
+  "asset_specs": {
+    "hero_video": {
+      "description": "Video de viñedos en loop — golden hour en San Rafael, filas de vides con montaña al fondo, movimiento de cámara lento (dolly o drone descendente). Atmosférico, sin texto.",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 6,
+      "fps": 24,
+      "loop": true,
+      "codec": "H264",
+      "max_size_mb": 15,
+      "prompt_video_agent": "slow drone footage over vineyard rows at golden hour, Andes mountains background, Mendoza Argentina terroir, cinematic, no text, warm earth tones, atmospheric haze, ultra realistic, 6 seconds loop"
+    },
+    "hero_image_fallback": {
+      "description": "Fotografía de respaldo para hero — viñedo al atardecer con textura de tierra primer plano.",
+      "width": 1920,
+      "height": 1080,
+      "format": "JPG",
+      "prompt_image_agent": "close-up vineyard soil and vine roots at sunset golden hour, Mendoza Argentina, Andes mountains visible in background, cinematic photography, warm earth tones, ultra detailed, no text, no people, photorealistic"
+    },
+    "bodega_interior": {
+      "description": "Interior de bodega — barricas de roble en sala oscura con rayo de luz lateral.",
+      "width": 1920,
+      "height": 1080,
+      "format": "JPG",
+      "prompt_image_agent": "dark wine cellar interior with oak barrels, single ray of warm light from above, dramatic chiaroscuro, Mendoza winery, stone walls, cinematic photography, deep shadows, golden light reflections, no text, photorealistic"
+    },
+    "uvas_detalle": {
+      "description": "Detalle macro de racimo de uvas Malbec — para sección de varietales.",
+      "width": 1200,
+      "height": 900,
+      "format": "JPG",
+      "prompt_image_agent": "macro photography of dark red Malbec grape cluster, water droplets, extreme detail, bokeh background, warm golden side light, deep red and purple tones, Argentine vineyard, photorealistic, no text"
+    },
+    "textura_tierra": {
+      "description": "Textura de suelo volcánico sanrafaelino para overlay y fondos de sección.",
+      "width": 1200,
+      "height": 1200,
+      "format": "JPG",
+      "prompt_image_agent": "close-up photograph of volcanic soil texture, San Rafael Mendoza Argentina, fine gravel and sand, warm earth tones, top-down view, seamless texture, high resolution, no text, photorealistic"
+    },
+    "logo": {
+      "description": "Logotipo de Tierral — tipográfico con Space Grotesk bold, coherente con el sistema Inkbrand. Nombre completo en uppercase espaciado.",
+      "width": 800,
+      "height": 400,
+      "bg": "transparent",
+      "formats": ["SVG", "PNG"],
+      "prompt_logo_agent": "minimalist wordmark logo, word 'TIERRAL' in bold geometric sans-serif (Space Grotesk style), wide letter-spacing, cream color on dark background, no ornaments, no gradients, clean modern winery branding, SVG flat style"
+    }
+  },
+
+  "prompt_ingredients": {
+    "style_tags": [
+      "inkbrand lab system",
+      "dark science editorial",
+      "wine terroir premium",
+      "Mendoza Argentina",
+      "space grotesk typography",
+      "electric blue accent",
+      "lime neon highlight",
+      "cinematic golden hour vineyard",
+      "scroll storytelling",
+      "angular minimal layout"
+    ],
+    "photo_style": "Fotografía de bodega con estética de laboratorio visual — iluminación lateral dramática, contraste alto, paleta de tierra y oscuro. Sin fondos blancos de estudio. Composición que muestra textura: tierra, madera, uva, piedra. Compatible con el sistema oscuro de Inkbrand.",
+    "logo_style": "Wordmark tipográfico — nombre 'TIERRAL' en Space Grotesk bold uppercase, letra-spacing amplio. Sin ornamentos, sin gradientes. Monocromático: funciona en claro sobre oscuro y oscuro sobre claro. Consistente con el sistema Inkbrand.",
+    "avoid_global": "watermark, text overlay, logo, UI elements, borders, frame, cartoon, 3D render, studio lighting, white background, teal, cyan, neon purple, generic corporate, flat design icons, emoji, gradient purple, stock photography"
+  },
+
+  "css_tokens_preview": {
+    "_comment": "CSS tokens para ux-architect — heredados del sistema Inkbrand con roles de Tierral",
+    "--color-bg":           "#F7F7FC",
+    "--color-text":         "#09090E",
+    "--color-surface":      "#EEEEF6",
+    "--color-dark":         "#0D0D14",
+    "--color-process":      "#3B4EFC",
+    "--color-transform":    "#7B2DFF",
+    "--color-result":       "#AAFF00",
+    "--color-muted":        "rgba(9,9,14,0.38)",
+    "--color-border":       "rgba(9,9,14,0.08)",
+    "--font":               "'Space Grotesk', system-ui, sans-serif",
+    "--font-sec":           "'Manrope', system-ui, sans-serif",
+    "--font-mono":          "ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', monospace",
+    "--ease-smooth":        "cubic-bezier(0.16, 1, 0.3, 1)",
+    "--ease-organic":       "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "--pill":               "100px",
+    "--wrap":               "1240px",
+    "--gutter":             "clamp(16px, 5vw, 48px)",
+    "--s-xs":               "clamp(6px, 1.5vw, 8px)",
+    "--s-sm":               "clamp(12px, 3vw, 16px)",
+    "--s-md":               "clamp(20px, 5vw, 32px)",
+    "--s-lg":               "clamp(36px, 8vw, 64px)",
+    "--s-xl":               "clamp(56px, 10vw, 120px)",
+    "--s-2xl":              "clamp(72px, 14vw, 200px)",
+    "--t-hero":             "clamp(2.8rem, 12vw, 8.5rem)",
+    "--t-2xl":              "clamp(1.7rem, 5vw, 3.2rem)"
+  }
+}

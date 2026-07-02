@@ -1,0 +1,456 @@
+/*
+ * index.css — Tierral / Demo Bodega Experiencia
+ * Punto de entrada CSS. Importa tokens Inkbrand y define @theme de Tailwind v4.
+ */
+
+@import './styles/inkbrand-tokens.css';
+
+@import "tailwindcss";
+
+/* ============================================================
+   TAILWIND v4 — @theme
+   Registra los tokens Inkbrand como utilidades Tailwind.
+   Los valores con var() adaptan automáticamente a dark/light.
+   ============================================================ */
+@theme {
+  /* --- Colores dinámicos (via CSS vars — adaptan dark/light) --- */
+  --color-bg:           var(--color-bg);
+  --color-surface:      var(--color-surface);
+  --color-text:         var(--color-text);
+  --color-muted:        var(--color-muted);
+  --color-border:       var(--color-border);
+  --color-dark:         var(--color-dark);
+
+  /* Tri-color eléctrico (dinámico) */
+  --color-process:      var(--color-process);
+  --color-transform:    var(--color-transform);
+  --color-result:       var(--color-result);
+
+  /* --- Colores fijos (no cambian dark/light — para secciones narrativas) --- */
+  --color-ink-dark:      #0D0D14;
+  --color-ink-darker:    #060610;
+  --color-ink-surface:   #0E0E1E;
+  --color-ink-light:     #F7F7FC;
+  --color-ink-process:   #3B4EFC;
+  --color-ink-transform: #7B2DFF;
+  --color-ink-result:    #AAFF00;
+  --color-text-light:    #E4E4F2;
+  --color-text-dark:     #09090E;
+
+  /* --- Tipografía --- */
+  --font-family-sans:  'Space Grotesk', system-ui, sans-serif;
+  --font-family-body:  'Manrope', system-ui, sans-serif;
+  --font-family-mono:  ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+
+  /* Escala tipográfica fluida */
+  --font-size-xs:   clamp(0.65rem, 2vw,   0.78rem);
+  --font-size-sm:   clamp(0.8rem,  2.5vw, 0.95rem);
+  --font-size-base: clamp(0.95rem, 3vw,   1.1rem);
+  --font-size-lg:   clamp(1.1rem,  3.5vw, 1.4rem);
+  --font-size-xl:   clamp(1.4rem,  4vw,   2rem);
+  --font-size-2xl:  clamp(1.7rem,  5vw,   3.2rem);
+  --font-size-hero: clamp(2.8rem,  12vw,  8.5rem);
+
+  /* --- Spacing fluido --- */
+  --spacing-xs:      clamp(6px,  1.5vw, 8px);
+  --spacing-sm:      clamp(12px, 3vw,  16px);
+  --spacing-md:      clamp(20px, 5vw,  32px);
+  --spacing-lg:      clamp(36px, 8vw,  64px);
+  --spacing-xl:      clamp(56px, 10vw, 120px);
+  --spacing-2xl:     clamp(72px, 14vw, 200px);
+  --spacing-gutter:  clamp(16px, 5vw,  48px);
+
+  /* --- Border radius --- */
+  --radius-none: 0px;
+  --radius-nav:  10px;
+  --radius-pill: 100px;
+
+  /* --- Breakpoints (Inkbrand) --- */
+  --breakpoint-sm:  480px;
+  --breakpoint-md:  768px;
+  --breakpoint-lg:  1024px;
+  --breakpoint-xl:  1280px;
+  --breakpoint-2xl: 1440px;
+
+  /* --- Z-index scale --- */
+  --z-index-base:     0;
+  --z-index-raised:   10;
+  --z-index-dropdown: 1000;
+  --z-index-sticky:   1010;
+  --z-index-overlay:  1020;
+  --z-index-modal:    1030;
+  --z-index-toast:    1090;
+
+  /* --- Easing (para Tailwind transition utilities) --- */
+  --ease-smooth:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-organic: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Keyframe animations --- */
+  --animate-blob-a:   blob-drift-a 28s ease-in-out infinite;
+  --animate-blob-b:   blob-drift-b 34s ease-in-out infinite;
+  --animate-float:    inkfloat 3.8s ease-in-out infinite;
+  --animate-fade-up:  fadeInUp 0.7s var(--ease-smooth) forwards;
+  --animate-clip-up:  clipRevealUp 0.9s var(--ease-smooth) forwards;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes blob-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(5px, -5px) scale(1.02); }
+  66%       { transform: translate(-3px, 4px) scale(0.98); }
+}
+
+@keyframes blob-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-5px, 3px) scale(1.03); }
+  70%       { transform: translate(4px, -4px) scale(0.97); }
+}
+
+@keyframes inkfloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes clipRevealUp {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0% 0); }
+}
+
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: var(--scroll-pad-top);
+}
+
+/* Safari focus fix */
+:where(button):focus:not(:focus-visible) {
+  outline: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-process);
+  outline-offset: 3px;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--t-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   PREFERS-REDUCED-MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   UTILIDADES CUSTOM
+   ============================================================ */
+
+/* Contenedor — max 1240px con gutter fluid (regla universal: ≤1280) */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Glassmorphism navbar scrolleada */
+.glass {
+  background: rgba(6, 6, 16, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Overlay sobre video/imagen hero */
+.overlay-hero {
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 6, 16, 0.25) 0%,
+    rgba(6, 6, 16, 0.45) 50%,
+    rgba(6, 6, 16, 0.88) 100%
+  );
+}
+
+/* Skip link para accesibilidad */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: var(--z-toast);
+  padding: 0.75rem 1.5rem;
+  background: var(--color-process);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0 0 4px 4px;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Transición de theme */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color var(--dur-theme) ease,
+    color           var(--dur-theme) ease,
+    border-color    var(--dur-theme) ease,
+    fill            var(--dur-theme) ease,
+    stroke          var(--dur-theme) ease !important;
+}
+
+/* Label/tag estilo sistema */
+.label-tag {
+  font-family: var(--font);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Status line mono estilo "sistema: activo · fase: ..." */
+/* (sobreescrita abajo al final del CSS con contraste mejorado) */
+
+/* Número de sección decorativo (01/02/03) */
+.section-number {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+/* GSAP clip-path reveal helper — estado inicial */
+.clip-hidden {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* GSAP fade+slide helper — estado inicial */
+.fade-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Story — grid responsive (1 col mobile → 2 col desktop) */
+.story-block-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .story-block-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Wine grid — 1 col mobile, 2 col tablet, 3 col desktop (6 vinos = 2×3 sin huérfana) */
+.wine-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .wine-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .wine-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Touch targets mínimos — nav links y CTAs pequeños */
+.touch-target {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* Links en bloques de texto — diferenciación por subrayado (axe link-in-text-block) */
+.text-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* WineDetail modal — breakpoint mobile: imagen arriba full-width, texto debajo */
+@media (max-width: 639px) {
+  .wine-detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .wine-detail-grid > div:first-child {
+    width: 100% !important;
+    max-height: 220px;
+  }
+}
+
+/* Status line con contraste mínimo 4.5:1 sobre fondo dark */
+.status-line {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: rgba(228, 228, 242, 0.62);  /* 0.62 → ratio ~4.8:1 sobre #060610 (WCAG AA) */
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   GLASSMORPHISM — panel y navbar
+   Clase genérica reutilizable para superficies glass.
+   @supports asegura que el blur solo se aplique cuando el browser lo soporta.
+   ============================================================ */
+.glass-panel {
+  background: rgba(6, 6, 16, 0.55);
+  border: 1px solid rgba(228, 228, 242, 0.09);
+  border-radius: 2px;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-panel {
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    background: rgba(6, 6, 16, 0.42);
+  }
+}
+
+/* Navbar scrolleada — variante glass con borde más visible */
+.nav-glass {
+  background: rgba(6, 6, 16, 0.82);
+  border-bottom: 1px solid rgba(228, 228, 242, 0.07);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .nav-glass {
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    background: rgba(6, 6, 16, 0.68);
+  }
+}
+
+/* ============================================================
+   HERO BLOB — gradiente difuso animado de fondo
+   CSS puro: transform + opacity (nunca filter — evita jank).
+   Respetado por @media prefers-reduced-motion del tokens CSS.
+   ============================================================ */
+@keyframes blob-tier-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30%       { transform: translate(3vw, -2vh) scale(1.08); }
+  60%       { transform: translate(-2vw, 3vh) scale(0.94); }
+}
+
+@keyframes blob-tier-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-3vw, 2vh) scale(1.06); }
+  70%       { transform: translate(2vw, -3vh) scale(0.96); }
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-blob--a {
+  width: clamp(260px, 40vw, 600px);
+  height: clamp(260px, 40vw, 600px);
+  background: radial-gradient(circle at center, rgba(200, 255, 0, 0.13) 0%, transparent 70%);
+  animation: blob-tier-a 26s ease-in-out infinite;
+}
+
+.hero-blob--b {
+  width: clamp(200px, 32vw, 480px);
+  height: clamp(200px, 32vw, 480px);
+  background: radial-gradient(circle at center, rgba(91, 111, 255, 0.15) 0%, transparent 70%);
+  animation: blob-tier-b 34s ease-in-out infinite;
+  animation-delay: -12s;
+}
+
+/* ============================================================
+   HOVER LIFT — micro-interacción para cards interactivas
+   Usar con transition en el elemento. JS puede agregar clase
+   o aplicar directamente vía style para mayor control.
+   ============================================================ */
+.card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(228, 228, 242, 0.06) inset;
+}
+
+/* Zoom de imagen al hover del card contenedor */
+.card-lift:hover .exp-card-img {
+  transform: scale(1.04);
+}
+
+/* ============================================================
+   REVEAL — estado inicial para IntersectionObserver
+   JS agrega .is-visible al entrar en viewport (clase de estado
+   inicial aplicada desde JS, no en markup estático).
+   Separado del sistema GSAP para la sección Contact que usa IO.
+   ============================================================ */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays para grupos de elementos */
+.reveal-on-scroll:nth-child(1) { transition-delay: 0ms; }
+.reveal-on-scroll:nth-child(2) { transition-delay: 80ms; }
+.reveal-on-scroll:nth-child(3) { transition-delay: 160ms; }
+.reveal-on-scroll:nth-child(4) { transition-delay: 240ms; }
+.reveal-on-scroll:nth-child(5) { transition-delay: 320ms; }
+.reveal-on-scroll:nth-child(6) { transition-delay: 400ms; }
